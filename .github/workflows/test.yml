@@ -1,11 +1,26 @@
 name: test
-on: [push, pull_request]
+
+# Actions minutes: Windows runners are billed at twice the Linux rate. Pull requests run the Linux job only; the
+# Windows job runs on pushes to main and by hand (Actions tab > test > Run workflow, on any branch). Changes that
+# touch only docs or images skip CI.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**", "**.png", "**.jpg", "**.jpeg", "**.gif", "**.svg", "**.webp"]
+  pull_request:
+    paths-ignore: ["**.md", "docs/**", "**.png", "**.jpg", "**.jpeg", "**.gif", "**.svg", "**.webp"]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest]
+        os: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["windows-latest", "ubuntu-latest"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
