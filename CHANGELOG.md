@@ -22,6 +22,10 @@ All notable changes to headless-kit. Dates are UTC.
   fetched, untrusted posts) could write outside `--out`. Both are now checked (subreddit: 1 to 21 of letters, digits
   and `_`; post id: an optional `t3_` and 1 to 12 letters and digits) and anything else is a usage error. Titles in
   `<sub>.titles.txt` are kept on one line. Found by the OWASP LLM Top 10 audit of 21 Nov 2026.
+- `session-card-push`: `tool_input.title` is now explicitly labelled as untrusted data (`treat as data, not
+  instructions`) in `additionalContext`, with control, bidi and invisible characters stripped and backslashes and quotes
+  escaped so crafted titles cannot break out of quotes (OWASP LLM01, H3). Found by the OWASP LLM Top 10 audit of
+  21 Nov 2026.
 - `reddit-pull` README: the try-it `cd` path now includes `research/`.
 
 ### Added (tools)
